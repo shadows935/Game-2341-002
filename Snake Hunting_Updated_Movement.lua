@@ -2,9 +2,9 @@
 -- by: Carlos Flores
 -- date: 12-7-2026
 -- You are a ship hunting snakes.
--- A/D or Left/Right: turn   W or Up: thrust   Space: shoot   Enter: restart after game over
--- Shooting the snakes cause the snakes to split just like in the asteroids game.
--- Made from the snake tutorial and Aestroids tutorial with my own flare.
+-- A/D or Left/Right: turn;   W or Up: thrust;   Space: shoot;   Enter: restart after game over
+-- Shooting the snakes causes the snakes to split just like in the Asteroids game.
+-- Made from the snake tutorial and Asteroids tutorial with my own flair.
 
 function love.load()
     -- The area is a grid of square cells (this is what the snakes move on).
@@ -22,7 +22,7 @@ function love.load()
     bulletRadius = 5
     bulletSpeed = 500
 
-    -- For each snake this contains a list of each segements location, and the direction the head moves in.
+    -- For each snake, this contains a list of each segment's location, and the direction the head moves in.
     dirVectors = {
         right = {1, 0},
         left = {-1, 0},
@@ -38,7 +38,7 @@ function love.load()
         up = 'down',
     }
 
-    -- The order of of directions for the snake to try to go in. This is used for the movement of the snake.
+    -- The order of directions for the snake to try to go in. This is used to move the snake.
     directionNames = {'right', 'left', 'down', 'up'}
 
      -- Returns true if two circles overlap. Used for bullet hits and for
@@ -87,7 +87,7 @@ function love.load()
     end
 
     -- Creates the snakes for the current wave. Later waves have more
-    -- snakes, and they start out longer.
+    -- snakes, and they start longer.
     function spawnSnakes()
         snakes = {}
 
@@ -112,7 +112,7 @@ function love.load()
                     local x = ((headX - segmentIndex - 1) % gridXCount) + 1
                     table.insert(segments, {x = x, y = headY})
 
-                    -- Makes sure that the snake is not spawned too close to the ship causing you to be spawned killed.
+                    -- Makes sure that the snake is not spawned too close to the ship, causing you to be spawned killed.
                     if areCirclesIntersecting(
                         shipX, shipY, 150,
                         (x - 0.5) * cellSize, (headY - 0.5) * cellSize, 0
@@ -206,7 +206,7 @@ function love.load()
             end
         end
 
-        -- If the snake is boxed in with no safe move, just keep going.
+        -- If the snake is boxed in with no safe move, keep going.
         if #candidates == 0 then
             local vector = dirVectors[snake.direction]
             candidates = {{
@@ -282,17 +282,13 @@ function love.load()
     reset()
 end
 
--- love.update runs every frame. dt is the time (in seconds) since the
--- last frame, so movement stays the same speed on any computer.
 function love.update(dt)
-    -- Once you're dead, freeze everything and wait for a restart.
+    -- Once player is dead, freeze everything and wait for a restart.
     if not shipAlive then
         return
     end
-
-    ----------------------------------------------------------------
+    
     -- Ship: turning and thrusting
-    ----------------------------------------------------------------
     local turnSpeed = 5
 
     if love.keyboard.isDown('right') or love.keyboard.isDown('d') then
@@ -333,9 +329,7 @@ function love.update(dt)
     shipX = (shipX + shipSpeedX * dt) % arenaWidth
     shipY = (shipY + shipSpeedY * dt) % arenaHeight
 
-    ----------------------------------------------------------------
     -- Bullets: firing, moving, and hitting snakes
-    ----------------------------------------------------------------
     bulletTimer = bulletTimer + dt
 
     -- Fire a bullet from the nose of the ship if space is held down
@@ -347,7 +341,7 @@ function love.update(dt)
             x = shipX + math.cos(shipAngle) * shipRadius,
             y = shipY + math.sin(shipAngle) * shipRadius,
             angle = shipAngle,
-            timeLeft = 1.5,   -- how many seconds until the bullet disappears
+            timeLeft = 1.5,  
         })
     end
 
@@ -379,7 +373,7 @@ function love.update(dt)
                         (segment.y - 0.5) * cellSize,
                         cellSize / 2 - 2
                     ) then
-                        -- Hit! The bullet is used up, the snake is cut in
+                        -- Hit! The bullet is used up; the snake is cut in
                         -- two at that segment, and you score points.
                         table.remove(bullets, bulletIndex)
                         splitSnake(snakeIndex, segmentIndex)
@@ -397,9 +391,7 @@ function love.update(dt)
         end
     end
 
-    ----------------------------------------------------------------
     -- Snakes: moving one grid cell at a time
-    ----------------------------------------------------------------
     snakeTimer = snakeTimer + dt
 
     -- Seconds per snake step (bigger = slower). The snakes start slower and
@@ -415,9 +407,7 @@ function love.update(dt)
         end
     end
 
-    ----------------------------------------------------------------
     -- Ship vs snakes: touching any segment ends the game
-    ----------------------------------------------------------------
     for snakeIndex, snake in ipairs(snakes) do
         for segmentIndex, segment in ipairs(snake.segments) do
             if areCirclesIntersecting(
@@ -431,10 +421,8 @@ function love.update(dt)
         end
     end
 
-    ----------------------------------------------------------------
     -- Next wave: when every snake is gone, you get a bonus and a
     -- new, tougher wave begins
-    ----------------------------------------------------------------
     if #snakes == 0 then
         wave = wave + 1
         score = score + 50
@@ -450,8 +438,6 @@ function love.keypressed(key)
     end
 end
 
--- love.draw runs every frame and draws everything on screen. Things drawn
--- later appear on top of things drawn earlier.
 function love.draw()
     love.graphics.origin()
 
